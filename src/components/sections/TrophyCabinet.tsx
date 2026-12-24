@@ -1,137 +1,54 @@
 import { motion } from 'framer-motion';
-import { Award, Zap } from 'lucide-react';
-import { PORTFOLIO_FEATURES } from '../../config/features';
-import { ACHIEVEMENTS, SKILLS } from '../../data';
-import { TerminalWidget } from './TerminalWidget';
+import { ACHIEVEMENTS } from '../../data';
 
 export function TrophyCabinet() {
   return (
-    <section id="trophies" className="relative border-t border-white/10 bg-[#0B0E0D] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-3 py-1 font-telemetry text-xs font-semibold text-[#38BDF8]">
-              <Award className="h-3.5 w-3.5" />
-              03 // TROPHY CABINET &amp; TELEMETRY
+    <section id="trophies" className="bg-[#F4F3EE] py-24 text-[#111111] sm:py-36">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-14 flex flex-col justify-between gap-4 border-b border-[#111111]/12 pb-6 md:flex-row md:items-end">
+          <div className="space-y-2">
+            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#111111]/55">
+              03 — Honors &amp; Leadership
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              HONORS,{' '}
-              <span className="font-editorial italic font-normal text-[#D2FF00]">
-                Skill Stack
-              </span>{' '}
-              &amp; CLI
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Achievements{' '}
+              <span className="font-editorial italic font-normal text-[#004D98]">
+                &amp; Roles
+              </span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-neutral-400">
-            Football honors, NCC Alpha certification, Semester 1 CR leadership, school event coordination, and an honest first-year programming stack.
+          <p className="max-w-sm text-sm text-[#111111]/65">
+            Football titles, NCC Alpha certification, class leadership, and first-year engineering milestones.
           </p>
         </div>
 
-        {/* Achievement Bento Grid */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-[#111111]/12 border-b border-[#111111]/12">
           {ACHIEVEMENTS.map((item, idx) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="flex flex-col justify-between rounded-3xl border border-white/12 bg-[#131816] p-6 transition hover:border-[#D2FF00]/50"
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
+              className="grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:items-baseline md:gap-6"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-telemetry text-xs font-bold text-[#D2FF00]">
-                    {item.number} // {item.category.toUpperCase()}
-                  </span>
-                  <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-telemetry text-[10px] text-neutral-300">
-                    {item.statValue}
-                  </span>
+              <div className="flex items-baseline gap-4 md:col-span-5">
+                <span className="font-telemetry text-xs text-[#111111]/45">{item.number}</span>
+                <div>
+                  <h3 className="font-display text-lg font-bold sm:text-xl">{item.title}</h3>
+                  <div className="mt-0.5 text-xs font-medium text-[#111111]/60">{item.subtitle}</div>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-extrabold text-white">
-                  {item.title}
-                </h3>
-                <div className="mt-1 text-xs font-semibold text-[#38BDF8]">{item.subtitle}</div>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-300">{item.detail}</p>
               </div>
-              <div className="mt-5 border-t border-white/10 pt-3 font-telemetry text-[11px] uppercase tracking-wider text-neutral-400">
-                {item.statLabel}: <span className="text-white">{item.statValue}</span>
+
+              <p className="text-sm leading-relaxed text-[#111111]/75 md:col-span-5">
+                {item.detail}
+              </p>
+
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#111111]/55 md:col-span-2 md:text-right">
+                {item.statValue}
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* Skill Progression + Interactive Terminal */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className={`rounded-3xl border border-white/12 bg-[#131816] p-6 ${
-              PORTFOLIO_FEATURES.enableInteractiveTerminal ? 'lg:col-span-6' : 'lg:col-span-12'
-            }`}
-          >
-            <div className="mb-5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[#D2FF00]" />
-                <h3 className="font-display text-lg font-bold text-white">
-                  Skills &amp; Growth Trajectory
-                </h3>
-              </div>
-              <span className="font-telemetry text-[11px] text-neutral-400">YR 01 HONEST STACK</span>
-            </div>
-
-            <div className="space-y-4">
-              {SKILLS.map((skill, idx) => (
-                <div key={skill.name} className="space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-white">{skill.name}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-telemetry text-[10px] font-bold ${
-                        skill.status === 'Learning Next'
-                          ? 'bg-[#38BDF8]/15 text-[#38BDF8]'
-                          : skill.status === 'Strength'
-                          ? 'bg-[#D2FF00]/15 text-[#D2FF00]'
-                          : 'bg-white/10 text-neutral-200'
-                      }`}
-                    >
-                      {skill.status}
-                    </span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.85, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full rounded-full"
-                      style={{
-                        background:
-                          skill.status === 'Learning Next'
-                            ? '#38BDF8'
-                            : skill.status === 'Strength'
-                            ? '#D2FF00'
-                            : 'linear-gradient(90deg, #004D98, #38BDF8, #D2FF00)',
-                      }}
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-400">{skill.note}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {PORTFOLIO_FEATURES.enableInteractiveTerminal && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-6"
-            >
-              <TerminalWidget />
-            </motion.div>
-          )}
         </div>
       </div>
     </section>

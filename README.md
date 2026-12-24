@@ -1,44 +1,41 @@
-# Siddharth Bora — #10 Playmaker & BTech CSE Portfolio
+# Siddharth Bora — Portfolio
 
-A modular personal portfolio built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Framer Motion** — blending `landonorris.com`-inspired kinetic choreography with Football / Lionel Messi / FC Barcelona energy and Siddharth's LPU (`K4P26BH`) BTech CSE Year 1 work.
+A minimalist editorial portfolio built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
 
 ## Modular Architecture
 
 ```text
 src/
 ├── config/
-│   └── features.ts                 # Toggle any feature/animation on or off cleanly
+│   └── features.ts                 # Toggle animations/features on or off
 ├── types/
 │   └── portfolio.ts                # Shared TypeScript interfaces
 ├── data/
-│   ├── index.ts                    # Barrel export for all portfolio content
-│   ├── profile.ts                  # Identity, section K4P26BH, portraits & football bio
-│   ├── projects.ts                 # Matchday projects list
-│   ├── achievements.ts             # Football, NCC Alpha, Sem 1 CR, school sports & hackathons
-│   ├── skills.ts                   # Technical stack & leadership metrics
-│   └── socials.ts                  # Email & social links
+│   ├── index.ts                    # Barrel export
+│   ├── profile.ts                  # Identity, section K4P26BH & portrait paths
+│   ├── projects.ts                 # Selected work entries
+│   ├── achievements.ts             # Football, NCC Alpha, CR & school leadership
+│   └── socials.ts                  # Email, GitHub, LinkedIn & Instagram
 ├── components/
 │   ├── ui/
-│   │   ├── CustomCursor.tsx        # Pointer spotlight ring cursor
-│   │   └── MagneticButton.tsx      # Spring magnetic button wrapper
+│   │   └── CustomCursor.tsx        # Neutral hairline pointer (hidden over portraits)
 │   ├── layout/
-│   │   ├── Preloader.tsx           # Kickoff #10 signature curtain intro
-│   │   ├── Navbar.tsx              # Floating pill nav + scroll progress bar
-│   │   └── CommandPalette.tsx      # Ctrl+K / Cmd+K quick spotlight menu
+│   │   ├── Preloader.tsx           # Minimal monogram intro curtain
+│   │   ├── Navbar.tsx              # Clean editorial nav + scroll line
+│   │   └── CommandPalette.tsx      # Ctrl+K / Cmd+K quick launcher
 │   └── sections/
-│       ├── Hero.tsx                # Asymmetric hero + rotating telemetry
-│       ├── HeroPortraitReveal.tsx  # Coat-pant -> Argentina 2022 #10 cursor-lens reveal
-│       ├── VelocityMarquee.tsx     # Scroll-velocity reactive ticker
-│       ├── AboutPitchSplit.tsx     # Chalk-white narrative + 4-3-3 tactical board
-│       ├── ProjectsHallOfFame.tsx  # 3D tilt filterable project grid
-│       ├── ProjectModal.tsx        # Project case-study modal
-│       ├── TrophyCabinet.tsx       # Honors & skill progression bars
-│       ├── TerminalWidget.tsx      # Interactive siddharth@k4p26bh:~#10 CLI
-│       └── ContactSection.tsx      # Copy email, social links & contact form
+│       ├── Hero.tsx                # Open 100vh hero with centered portrait
+│       ├── HeroPortraitReveal.tsx  # Canvas fluid cursor-reveal (Suit -> Argentina #10)
+│       ├── VelocityMarquee.tsx     # Subtle scroll-velocity marquee
+│       ├── AboutPitchSplit.tsx     # Editorial bio & clean profile index
+│       ├── ProjectsHallOfFame.tsx  # Architectural project index & filters
+│       ├── ProjectModal.tsx        # Case-study detail modal
+│       ├── TrophyCabinet.tsx       # Honors & leadership list
+│       └── ContactSection.tsx      # Email, social links & contact form
 └── App.tsx
 ```
 
-## Quick Start & Build Verification
+## Commands
 
 ```bash
 npm install

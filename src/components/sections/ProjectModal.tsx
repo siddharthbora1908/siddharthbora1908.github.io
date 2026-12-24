@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ExternalLink, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 
 interface ProjectModalProps {
@@ -27,77 +27,59 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-project-title"
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#131816] text-[#F5F5F0] shadow-2xl"
+            className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#141414] p-6 text-[#F4F3EE] shadow-2xl sm:p-8"
           >
-            <div className="border-b border-white/10 p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="font-display text-2xl font-extrabold"
-                      style={{ color: project.accentColor }}
-                    >
-                      #{project.number}
-                    </span>
-                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-telemetry text-[11px] text-neutral-300">
-                      {project.badgeText}
-                    </span>
-                    <span className="font-telemetry text-[11px] text-neutral-400">
-                      {project.role}
-                    </span>
-                  </div>
-                  <h3 id="modal-project-title" className="font-display text-2xl font-extrabold sm:text-3xl">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm font-medium text-[#38BDF8]">{project.tagline}</p>
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+              <div>
+                <div className="text-xs text-neutral-400">
+                  {project.number} · {project.role} · {project.year}
                 </div>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close project details"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-neutral-300 transition hover:border-[#D2FF00] hover:text-[#D2FF00] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <h3 id="modal-project-title" className="mt-1 font-display text-2xl font-bold sm:text-3xl">
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-sm text-neutral-400">{project.tagline}</p>
               </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close project details"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-neutral-400 transition hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="space-y-5 p-6 sm:p-7">
-              <p className="text-sm leading-relaxed text-neutral-200 sm:text-base">
+            <div className="mt-6 space-y-5">
+              <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">
                 {project.summary}
               </p>
 
-              <div className="space-y-2.5">
-                <div className="font-telemetry text-xs uppercase tracking-widest text-[#D2FF00]">
-                  KEY MATCH HIGHLIGHTS
-                </div>
-                <ul className="space-y-2">
-                  {project.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-300">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D2FF00]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-2 border-t border-white/10 pt-4 text-sm text-neutral-300">
+                {project.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D2FF00]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-white/12 bg-[#0B0E0D] px-3 py-1 font-telemetry text-xs text-neutral-200"
+                    className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-neutral-300"
                   >
                     {tech}
                   </span>
@@ -110,23 +92,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#D2FF00] px-4 py-2.5 text-xs font-bold text-[#0B0E0D] transition hover:bg-[#dcff38]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#D2FF00] px-4 py-2 text-xs font-bold text-[#0E0E0E] transition hover:opacity-90"
                   >
-                    <span>Open Live Deployment</span>
+                    <span>Visit Live Site</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="font-telemetry text-xs text-neutral-400">
-                    Local / University workspace build · GitHub link ready when added
-                  </span>
+                  <span className="text-xs text-neutral-500">University / local workspace build</span>
                 )}
 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-white/30 cursor-pointer"
+                  className="text-xs font-medium text-neutral-400 transition hover:text-white cursor-pointer"
                 >
-                  Done
+                  Close
                 </button>
               </div>
             </div>

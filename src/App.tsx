@@ -28,11 +28,10 @@ export function App() {
 
   useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 2800);
+    const t = window.setTimeout(() => setToast(null), 2600);
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
     if (!PORTFOLIO_FEATURES.enableCommandPalette) return;
     const onKey = (e: KeyboardEvent) => {
@@ -45,7 +44,6 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Scrollspy via IntersectionObserver
   useEffect(() => {
     const ids: NavSectionId[] = ['hero', 'about', 'projects', 'trophies', 'contact'];
     const observer = new IntersectionObserver(
@@ -74,14 +72,14 @@ export function App() {
   const copyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      notify(`Copied ${PROFILE.email} to clipboard!`);
+      notify(`Copied ${PROFILE.email}`);
     } catch {
       notify(`Email: ${PROFILE.email}`);
     }
   }, [notify]);
 
   return (
-    <div className="min-h-screen bg-[#0B0E0D] text-[#F5F5F0]">
+    <div className="min-h-screen bg-[#0E0E0E] text-[#F4F3EE]">
       {PORTFOLIO_FEATURES.enablePreloader && (
         <Preloader show={showIntro} onComplete={() => setShowIntro(false)} />
       )}
@@ -95,10 +93,7 @@ export function App() {
       />
 
       <main>
-        <Hero
-          onOpenPalette={() => setPaletteOpen(true)}
-          onJumpToProjects={() => navigateTo('projects')}
-        />
+        <Hero onNavigate={navigateTo} />
         {PORTFOLIO_FEATURES.enableVelocityMarquee && <VelocityMarquee />}
         <AboutPitchSplit />
         <ProjectsHallOfFame onSelectProject={setSelectedProject} />
@@ -126,10 +121,10 @@ export function App() {
         {toast && (
           <motion.div
             key="toast-banner"
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-5 right-5 z-[95] rounded-2xl border border-[#D2FF00]/40 bg-[#131816] px-4 py-2.5 font-telemetry text-xs font-medium text-[#D2FF00] shadow-2xl"
+            exit={{ opacity: 0, y: 10 }}
+            className="fixed bottom-5 right-5 z-[95] rounded-lg border border-white/15 bg-[#161616] px-4 py-2 text-xs font-medium text-[#F4F3EE] shadow-xl"
           >
             {toast}
           </motion.div>
