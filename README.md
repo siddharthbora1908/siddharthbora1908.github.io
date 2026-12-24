@@ -1,4 +1,4 @@
-# Siddharth Bora — Portfolio
+# Siddharth Singh Bora — Portfolio
 
 A minimalist editorial portfolio built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
 

@@ -49,7 +49,7 @@ export function Preloader({ show, onComplete }: PreloaderProps) {
               transition={{ duration: 0.35, delay: 0.15 }}
               className="font-display text-lg font-bold tracking-[0.18em] text-[#F4F3EE]"
             >
-              SIDDHARTH BORA
+              SIDDHARTH SINGH BORA
             </motion.div>
 
             <button

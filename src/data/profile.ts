@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: 'Siddharth Bora',
+  name: 'Siddharth Singh Bora',
   fullName: 'Siddharth Singh Bora',
   monogram: 'SB10',
   age: 19,

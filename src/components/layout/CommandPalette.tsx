@@ -56,7 +56,7 @@ export function CommandPalette({
       },
       {
         id: 'open-linkedin',
-        label: 'Open LinkedIn (Siddharth Bora)',
+        label: 'Open LinkedIn (Siddharth Singh Bora)',
         group: 'Social',
         run: () => window.open('https://www.linkedin.com/in/siddharth-bora-623938370/', '_blank', 'noreferrer'),
       },

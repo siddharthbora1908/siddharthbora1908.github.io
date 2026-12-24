@@ -10,7 +10,7 @@ import {
 } from 'framer-motion';
 
 const ITEMS = [
-  'Siddharth Bora',
+  'Siddharth Singh Bora',
   'Section K4P26BH',
   'City Champion',
   "NCC 'A' Alpha Grade",
